@@ -2,10 +2,6 @@
 
 Progetto per il corso **Principi e modelli della percezione** (Informatica per la Comunicazione Digitale).
 
-![Mappa della rete aerea europea](images/01_mappa_rete.png)
-
-![Le autostrade del cielo](images/01b_corridoi_principali.png)
-
 ## Obiettivo
 
 Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: quali aeroporti fanno da hub, come sono distribuite le rotte low-cost rispetto a quelle tradizionali e come cresce la rete regionale rispetto ai grandi scali storici. L'algoritmo scelto per il corso è il **clustering** (K-means, con mean-shift come confronto), usato per far emergere dai dati la distinzione tra due modelli di hub.
