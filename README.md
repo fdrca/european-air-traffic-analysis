@@ -15,8 +15,9 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 - **253 aeroporti**, 42 paesi, **13.499 rotte dirette** (6.801 collegamenti non orientati), circa **128.000 voli a settimana**.
 - Il **77% delle rotte** ha almeno una compagnia low-cost; **Ryanair** (con le sue sub-brand) opera oltre 4.400 rotte.
 - Risultato controintuitivo: il **4% dei collegamenti (300) concentra il 31% dei voli**, ma solo 26 di questi 300 sono puramente low-cost. Le low-cost dominano per capillarità, le dorsali più frequenti sono miste o tradizionali.
-- Esistono due modelli di hub: scali storici di compagnie tradizionali (Francoforte, Heathrow, Monaco, Zurigo) e grandi basi low-cost (Londra Stansted, Barcellona, Manchester).
+- Esistono due modelli di hub: scali storici di compagnie tradizionali (Francoforte, Heathrow, Monaco, Zurigo: l’8–22% di collegamenti con low-cost) e grandi basi low-cost (Londra Stansted, Barcellona, Manchester).
 - Il **clustering K-means (k=5)** formalizza questa distinzione: 11 hub tradizionali (26% di collegamenti con low-cost) contro 50 grandi scali a prevalenza low-cost (86%), a parità di dimensione; Amsterdam e Varsavia sono casi di confine. La separazione è plausibile ma fragile (silhouette 0,37): mean-shift trova da 2 a 18 gruppi a seconda della larghezza di banda.
+- **Caso concreto: i tre aeroporti di Milano** (par. 7.3b del notebook). Linate (47 destinazioni, 51% di collegamenti con low-cost) cade fra gli scali medi low-cost; Malpensa (123, 79%) e Bergamo (114, 98%) fra i grandi scali a prevalenza low-cost. Bergamo è un membro tipico del gruppo (0,56 dal centroide contro 1,58 dal gruppo più vicino, e sta con Stansted, Barcellona e Manchester per ogni k da 5 a 8); 108 dei suoi 114 collegamenti sono puramente low-cost e Ryanair ne opera 95. Linate è frequenza (circa 42 voli a settimana per destinazione), Bergamo è capillarità (circa 15). È un caso, non una prova.
 - **Variabili importanti.** Destinazioni e voli settimanali sono molto correlati (r = 0,88) e dominano la partizione complessiva; la quota low-cost è però indispensabile per separare gli hub tradizionali dai grandi scali low-cost, che senza di essa finiscono mescolati.
 - **Normalizzazione.** Senza standardizzare, le destinazioni pesano il 99,9% della varianza e K-means raggruppa di fatto solo per dimensione (silhouette 0,14 contro 0,37; ARI 0,39 tra le due partizioni): la standardizzazione è necessaria.
 - Il **55%** dei collegamenti è tra aeroporti regionali e solo il 4% tra due grandi hub; la quota regionale–regionale sale al 56–65% tra le rotte aperte dal 2022 in poi (2025 parziale).
@@ -32,9 +33,9 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 │   └── eurostat_validazione_rotte.csv    # voli e passeggeri ufficiali Eurostat per le rotte in comune (serve alla validazione)
 ├── scripts/
 │   └── validazione_eurostat.py           # costruisce il file di validazione dalle tabelle Eurostat avia_par_* (non incluse: ~800 MB)
-├── images/                               # grafici in PNG (usati anche nelle slide)
-├── outputs/                              # versioni interattive (HTML) dei grafici + summary.json
-├── presentazione_traffico_aereo_europa.pptx
+├── images/                               # grafici in PNG (usati anche nelle slide), compresi i due grafici su Milano (17_*, 17b_*)
+├── outputs/                              # versioni interattive (HTML) dei grafici + summary.json (i grafici 17_* e 17b_* vengono creati al primo Restart & Run All)
+├── presentazione_traffico_aereo_europa.pptx   # 17 slide + 1 slide di riserva nascosta (codice semplificato)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -64,6 +65,7 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
    - **mean-shift** come confronto di robustezza (Adjusted Rand Index tra le due partizioni);
    - **analisi delle variabili**: centroidi, varianza spiegata (η²) e ablazione (K-means rifatto togliendo una variabile alla volta);
    - **valutazione della normalizzazione**: K-means con e senza standardizzazione.
+   - **caso di studio**: dove cadono Linate, Malpensa e Bergamo, quanto sono tipici del loro gruppo e da quale k i due modelli di hub si separano (k = 2–8).
 5. **Clustering e percezione.** Davanti a uno scatter l'occhio raggruppa i punti per vicinanza e somiglianza (principi della Gestalt). K-means formalizza il raggruppamento per somiglianza (la distanza tra aeroporti, il centroide come prototipo del gruppo), mean-shift i picchi di densità (la larghezza di banda come scala a cui si guarda). È un'analogia: serve a discutere cosa il modello cattura del raggruppamento percettivo e cosa no (confini netti contro un continuum).
 6. **Visualizzazione con Plotly**: mappe interattive, grafici a barre, scatter, heatmap.
 
