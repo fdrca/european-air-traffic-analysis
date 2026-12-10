@@ -30,7 +30,7 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 ├── scripts/
 │   └── validazione_eurostat.py           # costruisce il file di validazione dalle tabelle Eurostat avia_par_* (non incluse: ~800 MB)
 ├── images/                               # grafici in PNG (usati anche nelle slide), compresi i due grafici su Milano (17_*, 17b_*)
-├── outputs/                              # versioni interattive (HTML) dei grafici + summary.json (i grafici 17_* e 17b_* vengono creati al primo Restart & Run All)
+├── outputs/                              # versioni interattive (HTML) dei grafici + summary.json
 ├── presentazione_traffico_aereo_europa.pptx   # 17 slide + 1 slide di riserva nascosta (codice semplificato)
 ├── requirements.txt
 ├── .gitignore
