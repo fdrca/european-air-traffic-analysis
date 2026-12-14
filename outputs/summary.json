@@ -262,11 +262,6 @@
   "Ireland": 0.011,
   "Netherlands": 0.0
  },
- "prezzo_mediano": {
-  "Low-cost": 50.0,
-  "Mista": 60.0,
-  "Tradizionale": 130.0
- },
  "top_edges": [
   {
    "a": "LPA",

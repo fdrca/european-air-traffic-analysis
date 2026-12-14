@@ -17,7 +17,6 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 - **Variabili importanti.** Destinazioni e voli settimanali sono molto correlati (r = 0,88) e dominano la partizione complessiva; la quota low-cost è però indispensabile per separare gli hub tradizionali dai grandi scali low-cost, che senza di essa finiscono mescolati.
 - **Normalizzazione.** Senza standardizzare, le destinazioni pesano il 99,9% della varianza e K-means raggruppa di fatto solo per dimensione (silhouette 0,14 contro 0,37; ARI 0,39 tra le due partizioni): la standardizzazione è necessaria.
 - Il **55%** dei collegamenti è tra aeroporti regionali e solo il 4% tra due grandi hub; la quota regionale–regionale sale al 56–65% tra le rotte aperte dal 2022 in poi (2025 parziale).
-- Prezzo mediano indicativo: ~50 € low-cost contro ~130 € tradizionali.
 
 ## Struttura del repository
 
@@ -29,7 +28,7 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 │   └── eurostat_validazione_rotte.csv    # voli e passeggeri ufficiali Eurostat per le rotte in comune (serve alla validazione)
 ├── scripts/
 │   └── validazione_eurostat.py           # costruisce il file di validazione dalle tabelle Eurostat avia_par_* (non incluse: ~800 MB)
-├── images/                               # grafici in PNG (usati anche nelle slide), compresi i due grafici su Milano (17_*, 17b_*)
+├── images/                               # grafici in PNG usati nelle slide, col numero di slide nel nome, compresi i due grafici su Milano (slide12a, slide12b)
 ├── outputs/                              # versioni interattive (HTML) dei grafici + summary.json
 ├── presentazione_traffico_aereo_europa.pptx   # 17 slide + 1 slide di riserva nascosta (codice semplificato)
 ├── requirements.txt
@@ -39,14 +38,14 @@ Analizzare la connettività aerea e il peso delle compagnie low-cost in Europa: 
 
 ## Il dataset
 
-`data/europe_air_routes.csv`: una riga per ogni rotta diretta (18.111 righe, 33 colonne) con frequenza settimanale, data del primo volo, prezzo, coordinate degli aeroporti e compagnie che operano la rotta. Dopo il filtro sull'Europa restano 13.499 rotte. La tabella di tutte le variabili con tipo e valori mancanti è nel notebook (par. 2.1).
+`data/europe_air_routes.csv`: una riga per ogni rotta diretta (18.111 righe, 33 colonne) con frequenza settimanale, data del primo volo, coordinate degli aeroporti e compagnie che operano la rotta. Dopo il filtro sull'Europa restano 13.499 rotte. La tabella di tutte le variabili con tipo e valori mancanti è nel notebook (par. 2.1).
 
 ### Provenienza e affidabilità
 
 - **Fonte:** dataset Kaggle *European Airports & Air Routes* di V. Laputsky. Le rotte sono state raccolte con web scraping del sito FlightsFrom per circa 260 grandi aeroporti europei; le coordinate vengono da OpenFlights. Non è una fonte ufficiale (Eurostat, Eurocontrol) e non è validata.
 - **Cosa descrive una riga:** una rotta con la sua programmazione (frequenza settimanale, giorni, primo e ultimo volo), non un singolo volo e non i passeggeri.
 - **Data:** estrazione dichiarata l'**11/8/2025**; è coerente con i dati (nessuna rotta ha `last_flight` precedente a metà settembre 2025). Il file arriva fino a ottobre 2026 (stagione estiva 2026) e in parte aprile 2027 perché include la programmazione futura e rotte annunciate. **Non è un'istantanea 2026.**
-- **Controlli (par. 3.1 del notebook):** 753 righe (261 collegamenti) hanno primo volo dopo l'estrazione e sono escluse dalle analisi per anno; frequenza 0 in 488 righe, prezzo 0 nell'11%; il 99% delle rotte europee ha il ritorno nel file; ordini di grandezza plausibili per i grandi scali (es. Francoforte).
+- **Controlli (par. 3.1 del notebook):** 753 righe (261 collegamenti) hanno primo volo dopo l'estrazione e sono escluse dalle analisi per anno; frequenza 0 in 488 righe; il 99% delle rotte europee ha il ritorno nel file; ordini di grandezza plausibili per i grandi scali (es. Francoforte).
 - **Validazione con dati ufficiali (par. 3.2 del notebook):** abbiamo confrontato le frequenze con i voli 2024 delle tabelle Eurostat `avia_par_*` (8.527 rotte europee in comune, il 63% delle rotte e l'87% dei voli). Correlazione di Spearman **0,98 per aeroporto** e **0,90 per rotta**, mediana del rapporto 1,04, voli totali entro il 5%. La singola rotta è approssimata (57% entro ±30%) perché si confrontano agosto 2025 e il 2024. Caso anomalo: Istanbul (+65%), causa non verificata. Eurostat non contiene le compagnie: la quota low-cost resta affidata alla nostra classificazione. Gli ultimi dati Eurostat sono del 2024 e il Regno Unito non è paese dichiarante dopo il 2019.
 - **Dimensione:** 18.111 righe bastano per descrivere la rete; per il clustering l'unità è l'aeroporto (253 campioni, 3 variabili), pochi per gruppi stabili.
 
@@ -80,7 +79,7 @@ Il notebook gira con i file già presenti in `data/`. Lo script `scripts/validaz
 
 Poi, nel notebook, menu **Kernel → Restart & Run All** (in JupyterLab: *Run → Run All Cells*). Il file `data/europe_air_routes.csv` deve stare nella cartella `data/` accanto al notebook.
 
-Il notebook salva i grafici in `images/` (PNG) e `outputs/` (HTML interattivo, da aprire nel browser). Le mappe interattive sono in [`outputs/01_mappa_rete.html`](outputs/01_mappa_rete.html) e [`outputs/02_low_cost_vs_tradizionale.html`](outputs/02_low_cost_vs_tradizionale.html).
+Il notebook salva i grafici in `images/` (PNG) e `outputs/` (HTML interattivo, da aprire nel browser; solo i grafici della presentazione, col numero di slide nel nome). Le mappe interattive sono in [`outputs/slide05_mappa_rete.html`](outputs/slide05_mappa_rete.html) e [`outputs/slide07_low_cost_vs_tradizionale.html`](outputs/slide07_low_cost_vs_tradizionale.html).
 
 Se il salvataggio dei PNG dà errore, il pacchetto `kaleido` (versione 1 o successiva) richiede Chrome o Chromium installato sul computer: segui le indicazioni del messaggio d'errore.
 
@@ -93,7 +92,6 @@ Se il salvataggio dei PNG dà errore, il pacchetto `kaleido` (versione 1 o succe
 - Copertura limitata a ~260 grandi aeroporti: i "regionali" sono scali medio-grandi.
 - Il clustering è sensibile ai dati: correggere la classificazione di 36 collegamenti (KM Malta Airlines, prima scambiata per low-cost) ha spostato Amsterdam e Varsavia di cluster.
 - Non ci sono dati sui passeggeri: il "volume" è approssimato con i voli settimanali.
-- Il campo `price` è solo un "estimated price" non documentato (11% di zeri) ed è usato solo come indicazione.
 
 ## Dati
 
